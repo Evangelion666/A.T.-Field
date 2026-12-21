@@ -70,6 +70,15 @@ jobs:
           }
           GRADLE
 
+      - name: Print source files for API fixes
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: bash
+        run: |
+          for f in $(find src/main/java -type f \\( -name 'AtFieldManager.java' -o -name 'LonginusItem.java' -o -name 'LonginusProjectile.java' -o -name 'AtFieldNetwork.java' \\)); do
+            echo "===== $f ====="
+            nl -ba "$f"
+          done
+
       - name: Build mod
         working-directory: ${{ steps.project.outputs.dir }}
         run: |
