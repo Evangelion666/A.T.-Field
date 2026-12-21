@@ -74,9 +74,13 @@ jobs:
         working-directory: ${{ steps.project.outputs.dir }}
         shell: bash
         run: |
-          find src/main/java -type f \\( -name 'AtFieldManager.java' -o -name 'LonginusItem.java' -o -name 'LonginusProjectile.java' -o -name 'AtFieldNetwork.java' \\) -print | while IFS= read -r f; do
-            echo "===== $f ====="
-            nl -ba "$f"
+          find src/main/java -type f | while IFS= read -r f; do
+            case "$f" in
+              */AtFieldManager.java|*/LonginusItem.java|*/LonginusProjectile.java|*/AtFieldNetwork.java)
+                echo "===== $f ====="
+                nl -ba "$f"
+                ;;
+            esac
           done
 
       - name: Build mod
