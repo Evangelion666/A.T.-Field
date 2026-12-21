@@ -74,7 +74,7 @@ jobs:
         working-directory: ${{ steps.project.outputs.dir }}
         shell: bash
         run: |
-          for f in $(find src/main/java -type f \\( -name 'AtFieldManager.java' -o -name 'LonginusItem.java' -o -name 'LonginusProjectile.java' -o -name 'AtFieldNetwork.java' \\)); do
+          find src/main/java -type f | grep -E '/(AtFieldManager|LonginusItem|LonginusProjectile|AtFieldNetwork)\\.java$' | while IFS= read -r f; do
             echo "===== $f ====="
             nl -ba "$f"
           done
