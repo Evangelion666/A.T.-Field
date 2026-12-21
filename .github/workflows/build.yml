@@ -30,6 +30,13 @@ jobs:
           echo "Extracted files:"
           find source -maxdepth 4 -type f | sort | head -200
 
+      - name: Upload extracted source snapshot for diagnosis
+        uses: actions/upload-artifact@v4
+        with:
+          name: atfield-source-snapshot
+          path: source/
+          retention-days: 1
+
       - name: Locate Gradle project
         id: project
         shell: bash
