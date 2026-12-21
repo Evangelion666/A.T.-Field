@@ -48,6 +48,17 @@ jobs:
           echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
           echo "Gradle project: $PROJECT_DIR"
 
+      - name: Fix NeoForge repository mode
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: bash
+        run: |
+          for file in settings.gradle settings.gradle.kts; do
+            if [ -f "$file" ]; then
+              sed -i 's/RepositoriesMode\.PREFER_SETTINGS/RepositoriesMode.PREFER_PROJECT/g; s/RepositoriesMode\.FAIL_ON_PROJECT_REPOS/RepositoriesMode.PREFER_PROJECT/g' "$file"
+              echo "Checked repository mode in $file"
+            fi
+          done
+
       - name: Build mod
         working-directory: ${{ steps.project.outputs.dir }}
         run: |
