@@ -59,6 +59,17 @@ jobs:
             fi
           done
 
+      - name: Add Curse Maven dependency repository
+        working-directory: ${{ steps.project.outputs.dir }}
+        shell: bash
+        run: |
+          cat >> build.gradle <<'GRADLE'
+
+          repositories {
+              maven { url = 'https://www.cursemaven.com' }
+          }
+          GRADLE
+
       - name: Build mod
         working-directory: ${{ steps.project.outputs.dir }}
         run: |
